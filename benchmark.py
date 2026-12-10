@@ -12,7 +12,9 @@ from groq import Groq
 from datasets import load_dataset
 
 # ============ CONFIGURATION ============
-API_KEY = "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"  # Paste your free key here
+API_KEY = os.environ.get("GROQ_API_KEY")  # Set it in your terminal; never paste a key into this file
+if not API_KEY:
+    raise SystemExit("GROQ_API_KEY is not set. Get a free key at https://console.groq.com/keys")
 MODEL = "llama-3.1-8b-instant"  # Free model on Groq
 SAMPLE_SIZE = 100
 OUTPUT_DIR = "results"
